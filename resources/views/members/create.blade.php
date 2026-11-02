@@ -1,87 +1,65 @@
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/fitur/anggota-b
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Tambah Anggota</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Anggota Baru - Library System</title>
 </head>
 <body>
-<<<<<<< HEAD
-    <h1>Tambah Anggota</h1>
+    <h1>Library System</h1>
+    <nav>
+        <a href="{{ route('books.index') }}">Books</a> | 
+        <a href="{{ route('categories.index') }}">Categories</a> | 
+        <a href="{{ route('members.index') }}">Members</a>
+    </nav>
+    <hr>
+
+    <h2>Tambah Anggota Baru</h2>
 
     @if ($errors->any())
-        <ul style="color:red">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+        <div style="color: red;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
     @endif
 
     <form action="{{ route('members.store') }}" method="POST">
         @csrf
-
-        <p>
-            <label>Kode Anggota</label><br>
-            <input type="text" name="member_code"
-                   value="{{ old('member_code') }}" required>
-        </p>
-
-        <p>
-            <label>Nama Anggota</label><br>
-            <input type="text" name="name"
-                   value="{{ old('name') }}" required>
-        </p>
-
-        <p>
-            <label>Email</label><br>
-            <input type="email" name="email"
-                   value="{{ old('email') }}">
-        </p>
-
-        <p>
-            <label>Nomor Telepon</label><br>
-            <input type="text" name="phone"
-                   value="{{ old('phone') }}">
-        </p>
-
-        <p>
-            <label>Alamat</label><br>
-            <textarea name="address">{{ old('address') }}</textarea>
-        </p>
-
+        <div>
+            <label for="member_code">Kode Anggota:</label><br>
+            <input type="text" id="member_code" name="member_code" value="{{ old('member_code') }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="name">Nama Anggota:</label><br>
+            <input type="text" id="name" name="name" value="{{ old('name') }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="phone">Nomor Telepon:</label><br>
+            <input type="text" id="phone" name="phone" value="{{ old('phone') }}" required>
+        </div>
+        <br>
+        <div>
+            <label for="address">Alamat:</label><br>
+            <textarea id="address" name="address" rows="4" required>{{ old('address') }}</textarea>
+        </div>
+        <br>
         <button type="submit">Simpan</button>
         <a href="{{ route('members.index') }}">Kembali</a>
     </form>
+
+    <hr>
+    <footer>
+        <p>&copy; Library System - S1 Sistem Informasi UNSIKA</p>
+    </footer>
 </body>
 </html>
-=======
-    <h2>Tambah Anggota Baru</h2>
-    <a href="{{ route('members.index') }}">Kembali</a>
-    <br><br>
-
-    <form action="{{ route('members.store') }}" method="POST">
-        @csrf
-        
-        <label>Kode Anggota:</label><br>
-        <input type="text" name="member_code" required><br><br>
-
-        <label>Nama Anggota:</label><br>
-        <input type="text" name="name" required><br><br>
-
-        <label>Email:</label><br>
-        <input type="email" name="email" required><br><br>
-
-        <label>Nomor Telepon:</label><br>
-        <input type="text" name="phone" required><br><br>
-
-        <label>Alamat:</label><br>
-        <textarea name="address" required></textarea><br><br>
-
-        <button type="submit">Simpan</button>
-    </form>
-</body>
-</html>
->>>>>>> origin/fitur/anggota-b
