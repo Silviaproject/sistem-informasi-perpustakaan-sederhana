@@ -20,6 +20,7 @@
             <a href="{{ route('members.index') }}" class="{{ request()->routeIs('members.*') ? 'active' : '' }}">Anggota</a>
             <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}">Kategori</a>
             <a href="{{ route('books.index') }}" class="{{ request()->routeIs('books.*') ? 'active' : '' }}">Buku</a>
+            <a href="{{ route('borrowings.index') }}" class="{{ request()->routeIs('borrowings.*') ? 'active' : '' }}">Peminjaman</a>
         </div>
 
         <div class="nav-user">
@@ -37,6 +38,12 @@
             @if(session('success'))
                 <div class="alert-success">
                     {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="alert-error">
+                    {{ session('error') }}
                 </div>
             @endif
 

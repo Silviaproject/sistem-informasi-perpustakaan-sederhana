@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\BorrowingController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\UserController;
@@ -44,8 +45,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('categories', CategoryController::class)->except(['index', 'show']);
     });
 
-    // Admin & Petugas: Lihat Kategori, Kelola Buku, Kelola Anggota
+    // Admin & Petugas: Lihat Kategori, Kelola Buku, Kelola Anggota, Transaksi Peminjaman
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::resource('books', BookController::class);
     Route::resource('members', MemberController::class);
+    Route::resource('borrowings', BorrowingController::class)->only(['index', 'create', 'store', 'show']);
+    Route::patch('/borrowings/{borrowing}/return', [BorrowingController::class, 'returnBook'])->name('borrowings.return');
 });
