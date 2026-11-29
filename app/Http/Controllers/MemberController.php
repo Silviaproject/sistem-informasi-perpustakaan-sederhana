@@ -11,6 +11,7 @@ class MemberController extends Controller
     public function index()
     {
         $members = Member::latest()->paginate(10);
+
         return view('members.index', compact('members'));
     }
 
@@ -23,19 +24,16 @@ class MemberController extends Controller
     {
         $validated = $request->validate([
             'member_code' => 'required|string|max:50|unique:members,member_code',
-            'name'        => 'required|string|max:255',
-            'email'       => 'required|email|max:255|unique:members,email',
-            'phone'       => 'required|string|max:20',
-            'address'     => 'required|string',
+            'name' => 'required|string|max:255',
+            'email' => 'nullable|email|max:255|unique:members,email',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string',
         ], [
             'member_code.required' => 'Kode anggota wajib diisi.',
-            'member_code.unique'   => 'Kode anggota sudah digunakan.',
-            'name.required'        => 'Nama anggota wajib diisi.',
-            'email.required'       => 'Email wajib diisi.',
-            'email.email'          => 'Format email tidak valid.',
-            'email.unique'         => 'Email sudah digunakan.',
-            'phone.required'       => 'Nomor telepon wajib diisi.',
-            'address.required'     => 'Alamat wajib diisi.',
+            'member_code.unique' => 'Kode anggota sudah digunakan.',
+            'name.required' => 'Nama anggota wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah digunakan.',
         ]);
 
         Member::create($validated);
@@ -63,24 +61,21 @@ class MemberController extends Controller
                 'max:50',
                 Rule::unique('members', 'member_code')->ignore($member->id),
             ],
-            'name'  => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'email' => [
-                'required',
+                'nullable',
                 'email',
                 'max:255',
                 Rule::unique('members', 'email')->ignore($member->id),
             ],
-            'phone'   => 'required|string|max:20',
-            'address' => 'required|string',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string',
         ], [
             'member_code.required' => 'Kode anggota wajib diisi.',
-            'member_code.unique'   => 'Kode anggota sudah digunakan.',
-            'name.required'        => 'Nama anggota wajib diisi.',
-            'email.required'       => 'Email wajib diisi.',
-            'email.email'          => 'Format email tidak valid.',
-            'email.unique'         => 'Email sudah digunakan.',
-            'phone.required'       => 'Nomor telepon wajib diisi.',
-            'address.required'     => 'Alamat wajib diisi.',
+            'member_code.unique' => 'Kode anggota sudah digunakan.',
+            'name.required' => 'Nama anggota wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah digunakan.',
         ]);
 
         $member->update($validated);
