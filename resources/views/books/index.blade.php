@@ -19,9 +19,7 @@
             <th>Penulis</th>
             <th>Tahun</th>
             <th>Stok</th>
-            @if(auth()->user()->isAdmin())
-                <th>Aksi</th>
-            @endif
+            <th>Aksi</th>
         </tr>
     </thead>
     <tbody>
@@ -33,22 +31,23 @@
                 <td>{{ $book->author }}</td>
                 <td>{{ $book->year }}</td>
                 <td>{{ $book->stock }}</td>
-                @if(auth()->user()->isAdmin())
-                    <td>
-                        <a href="{{ route('books.edit', $book->id) }}">Edit</a> | 
+                <td>
+                    <a href="{{ route('books.show', $book->id) }}">Detail</a>
+                    @if(auth()->user()->isAdmin())
+                        | <a href="{{ route('books.edit', $book->id) }}">Edit</a> | 
                         <form action="{{ route('books.destroy', $book->id) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
                             <button type="submit" onclick="return confirm('Yakin ingin menghapus?')">Hapus</button>
                         </form>
-                    </td>
-                @endif
+                    @endif
+                </td>
             </tr>
         @empty
             <tr>
-                <td colspan="{{ auth()->user()->isAdmin() ? 7 : 6 }}">Belum ada data buku.</td>
+                <td colspan="7">Belum ada data buku.</td>
             </tr>
         @endforelse
     </tbody>
 </table>
-@endsection
+@endsection`
